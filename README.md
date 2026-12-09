@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="128" alt=""></p>
+
 # Window Rotate (sharp)
 
 This is a fork of [Window Rotate](https://github.com/OwnderDuck/window-rotate)
