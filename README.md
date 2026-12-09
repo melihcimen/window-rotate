@@ -1,3 +1,35 @@
+# Window Rotate (sharp)
+
+This is a fork of [Window Rotate](https://github.com/OwnderDuck/window-rotate)
+by OwnderDuck. The only change: windows stay sharp at 90 and 180 degrees.
+
+In the original, the window turns around its exact center. When the width and
+height differ by an odd number of pixels, a 90 degree turn puts the window half
+a pixel off the pixel grid, so text looks blurry. This fork turns the window
+around a whole pixel instead, and snaps to 0/90/180/270 within 4 degrees
+(was 1), so it is easy to land on a sharp angle. Angles in between are still
+a bit soft, that can't be avoided.
+
+UUID: `window-rotate@melihcimen.github.io`. Turn off the original before
+using this one, since both use Super+R.
+
+To install:
+
+```sh
+git clone https://github.com/melihcimen/window-rotate.git
+mkdir -p ~/.local/share/gnome-shell/extensions/window-rotate@melihcimen.github.io
+cp -r window-rotate/extension.js window-rotate/metadata.json window-rotate/schemas \
+  ~/.local/share/gnome-shell/extensions/window-rotate@melihcimen.github.io/
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/window-rotate@melihcimen.github.io/schemas
+```
+
+Log out and back in, then
+`gnome-extensions enable window-rotate@melihcimen.github.io`.
+
+The original README follows.
+
+---
+
 # Window Rotate
 Window Rotate is a GNOME extension designed to **rotate windows**.
 

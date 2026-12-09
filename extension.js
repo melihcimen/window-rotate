@@ -47,7 +47,9 @@ export default class WindowRotateExtension extends Extension {
         const actor = focusWin.get_compositor_private();
         if (!actor) return;
 
-        actor.set_pivot_point(0.5, 0.5);
+        // pivot on a whole pixel so 90°/180° land on the pixel grid (sharp)
+        const [w, h] = actor.get_size();
+        actor.set_pivot_point(Math.floor(w / 2) / w, Math.floor(h / 2) / h);
         this._rotatingActor = actor;
         const rotateIcon = new Gio.ThemedIcon({name: 'object-rotate-right-symbolic'});
         const nMonitors = global.display.get_n_monitors() || 1;
@@ -73,7 +75,7 @@ export default class WindowRotateExtension extends Extension {
             while (angleDeg < -180) angleDeg += 180;
             while (angleDeg >= 180) angleDeg -= 180;
             // snap
-            const snapThreshold = 1;
+            const snapThreshold = 4;
             const snapPoints = [0, 90, 180, 270, -90, -180];
             for (let snap of snapPoints) {
                 if (Math.abs(angleDeg - snap) < snapThreshold) {

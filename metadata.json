@@ -1,9 +1,16 @@
 {
-  "name": "Window Rotate",
-  "description": "Press Super+R to rotate the focused window and press again to stop. Press Super+Shift+R to reset.",
-  "uuid": "window-rotate@ownderduck.github.com",
-  "shell-version": ["45","46","47","48","49","50"],
-  "url": "https://github.com/OwnderDuck/window-rotate",
+  "name": "Window Rotate (sharp)",
+  "description": "Press Super+R to rotate the focused window and press again to stop. Press Super+Shift+R to reset. Fork of Window Rotate by OwnderDuck: windows stay sharp at 90 and 180 degrees.",
+  "uuid": "window-rotate@melihcimen.github.io",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "url": "https://github.com/melihcimen/window-rotate",
   "settings-schema": "org.gnome.shell.extensions.window-rotate",
-  "version": 3
+  "version": 1
 }
