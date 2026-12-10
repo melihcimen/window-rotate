@@ -2,7 +2,7 @@
 <rect x="16" y="16" width="224" height="224" rx="48" fill="#2d2d2d"/>
 <rect x="16.5" y="16.5" width="223" height="223" rx="47.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 
-<g transform="rotate(-18 116 132)"><rect x="56" y="88" width="116" height="88" rx="12" fill="#f6f5f4"/>
-<rect x="56" y="88" width="116" height="22" rx="11" fill="#2d2d2d" opacity=".18"/></g>
-<path d="M189.9 76.7 A86 86 0 0 1 193.6 182.5" stroke="#e95420" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M216.1 174.3 L193.6 182.5 L194.4 158.6" stroke="#e95420" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="rotate(-18 116 132)"><rect x="64" y="92" width="104" height="80" rx="12" stroke="#f6f5f4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 118 H168" stroke="#f6f5f4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+<path d="M182.2 83.1 A76 76 0 0 1 185.5 176.7" stroke="#e95420" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M208.0 168.5 L185.5 176.7 L186.3 152.7" stroke="#e95420" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
