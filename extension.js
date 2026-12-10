@@ -13,6 +13,14 @@ import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
+function setMipmaps(actor, enabled) {
+    try {
+        actor.get_texture()?.set_create_mipmaps(enabled);
+    } catch (e) {
+        // older Mutter without this call: rotation still works, just softer
+    }
+}
+
 export default class WindowRotateExtension extends Extension {
     enable() {
         this._rotateTimer = null;
@@ -47,9 +55,12 @@ export default class WindowRotateExtension extends Extension {
         const actor = focusWin.get_compositor_private();
         if (!actor) return;
 
-        // pivot on a whole pixel so 90°/180° land on the pixel grid (sharp)
+        // pivot on a whole pixel so 90°/180°/270° land on the pixel grid
         const [w, h] = actor.get_size();
         actor.set_pivot_point(Math.floor(w / 2) / w, Math.floor(h / 2) / h);
+        // Mutter draws transformed windows from a half-size mipmap, which
+        // makes text blurry. Turn it off while the window is rotated.
+        setMipmaps(actor, false);
         this._rotatingActor = actor;
         const rotateIcon = new Gio.ThemedIcon({name: 'object-rotate-right-symbolic'});
         const nMonitors = global.display.get_n_monitors() || 1;
@@ -127,6 +138,7 @@ export default class WindowRotateExtension extends Extension {
         if (!actor) return;
 
         actor.rotation_angle_z = 0;
+        setMipmaps(actor, true);
         const rotateIcon = new Gio.ThemedIcon({name: 'object-rotate-right-symbolic'});
         const levels = global.display.get_n_monitors() > 0
             ? Array(global.display.get_n_monitors()).fill({

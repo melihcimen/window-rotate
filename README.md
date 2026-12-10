@@ -3,19 +3,20 @@
 # Window Rotate (sharp)
 
 This is a fork of [Window Rotate](https://github.com/OwnderDuck/window-rotate)
-by OwnderDuck. The only change: windows stay sharp at 90 and 180 degrees.
+by OwnderDuck. The only change: windows stay sharp at 90, 180 and 270 degrees.
 
-In the original, the window turns around its exact center. When the width and
-height differ by an odd number of pixels, a 90 degree turn puts the window half
-a pixel off the pixel grid, so text looks blurry. This fork turns the window
-around a whole pixel instead, and snaps to 0/90/180/270 within 4 degrees
-(was 1), so it is easy to land on a sharp angle. Angles in between are still
-a bit soft, that can't be avoided.
+In the original, a turned window looks blurry even at 90 degrees. Mutter draws
+a turned window from a half-size copy of it (a mipmap), so the text gets soft.
+This fork turns that off for a window while it is turned, and back on when you
+reset it. It also turns the window around a whole pixel, so a 90 degree turn
+lands on the pixel grid, and snaps to 0/90/180/270 within 4 degrees (was 1).
+Angles in between are still a bit soft, that can't be avoided.
 
-![A window turned 90 degrees. Right: the marked part at 3x, the text stays on the pixel grid](screenshots/rotated-90.png)
+![The same window at 90 degrees, before and after, at 4x](screenshots/before-after.png)
 
-A window turned 90 degrees. On the right, the marked part at 3x: the text
-stays on the pixel grid.
+The same window turned 90 degrees, at 4x. I checked the fork against a
+lossless turn of a screenshot of the window: at 90 and 180 degrees the
+pixels match exactly, for both odd and even window sizes.
 
 UUID: `window-rotate@melihcimen.github.io`. Turn off the original before
 using this one, since both use Super+R.
@@ -51,7 +52,7 @@ Window Rotate is a GNOME extension designed to **rotate windows**.
 - **TODO**: Customizable shortcuts
 ## Bugs
 - In some applications (notably certain Qt and GPU-accelerated clients such as kitty), mouse click positions may become offset from the visible cursor after window rotation. GTK and Chromium-based applications appear unaffected. This seems related to input region / pointer coordinate handling for transformed window actors under Wayland.
-- Potential blurriness/loss of clarity.
+- Angles other than 0/90/180/270 are a bit soft.
 - no OSD in GNOME 45-48
 ## Video
 https://github.com/user-attachments/assets/3f3c900a-4b30-42e0-8a2e-59bfe7b20789
