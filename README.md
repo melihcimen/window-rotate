@@ -12,6 +12,11 @@ around a whole pixel instead, and snaps to 0/90/180/270 within 4 degrees
 (was 1), so it is easy to land on a sharp angle. Angles in between are still
 a bit soft, that can't be avoided.
 
+![A window turned 90 degrees. Right: the marked part at 3x, the text stays on the pixel grid](screenshots/rotated-90.png)
+
+A window turned 90 degrees. On the right, the marked part at 3x: the text
+stays on the pixel grid.
+
 UUID: `window-rotate@melihcimen.github.io`. Turn off the original before
 using this one, since both use Super+R.
 
